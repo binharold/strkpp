@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRK // PFP — Starknet Post-Quantum, AI-Ready Avatar Studio</title>
+  <meta name="description" content="Transform any avatar into a Starknet community PFP in the December 2026 Post-Quantum, AI-Ready visual style. Free, local browser rendering with matte charcoal, violet-to-coral stippling, and the white Starknet mark.">
+  <meta property="og:title" content="STRK // PFP — Starknet Post-Quantum, AI-Ready Avatar Studio">
+  <meta property="og:description" content="Free client-side Starknet community PFP generator: matte charcoal #272727, deep violet through hot coral stippling, crisp eyes, and circular-crop Starknet emblem.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./assets/starknet-mark.svg" alt="Starknet emblem" class="brand-mark">
+        <span class="brand-title">STRK // PFP</span>
+        <span class="brand-tag">POST-QUANTUM · AI-READY · DEC 2026</span>
+      </div>
+      <nav class="topbar-links" aria-label="Primary links">
+        <a class="nav-link" href="#campaign-spec">Campaign Spec</a>
+        <a class="nav-link" href="https://www.starknet.io/L1/" target="_blank" rel="noopener noreferrer">Starknet L1</a>
+        <a class="nav-link" href="https://github.com/binharold/strkpp" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="studio-shell">
+    <section class="hero-header">
+      <div>
+        <h1 class="hero-title">Starknet Community PFP Studio</h1>
+        <p class="hero-subtitle">
+          Turn any photograph, illustration, pixel avatar, or symbol into a December 2026 Post-Quantum, AI-Ready profile picture—rendered 100% locally in your browser with zero API keys.
+        </p>
+      </div>
+      <div class="privacy-badge">100% Client-Side · No Uploads</div>
+    </section>
+
+    <div class="workbench">
+      <!-- Left Column: Artboard, 48px Recognition Check & Samples -->
+      <section class="stage-column" aria-label="PFP Preview Stage">
+        <div class="artboard-panel">
+          <div class="artboard-meta">
+            <span class="mono-label">[ ARTBOARD · 1024×1024 SQUARE ]</span>
+            <span class="artboard-hint">Drag subject or emblem on canvas</span>
+          </div>
+
+          <div id="artboard-frame" class="artboard-frame">
+            <canvas id="pfp-canvas" width="1024" height="1024" aria-label="Starknet PFP preview canvas"></canvas>
+
+            <svg id="crop-guide" class="crop-guide" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="crop-guide-ring" cx="50" cy="50" r="49.25"></circle>
+            </svg>
+
+            <div id="processing-overlay" class="processing-overlay" hidden>
+              <div class="processing-pill">
+                <span class="spinner" aria-hidden="true"></span>
+                <span id="processing-text">Isolating silhouette locally…</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-toolbar">
+            <button type="button" id="btn-toggle-crop" class="tool-btn" aria-pressed="false">
+              Circular Crop Preview
+            </button>
+            <button type="button" id="btn-compare" class="tool-btn">
+              Hold for Original
+            </button>
+            <button type="button" id="btn-reset-framing" class="tool-btn">
+              Reset Framing
+            </button>
+          </div>
+        </div>
+
+        <!-- 48px Recognition & Social Preview Card -->
+        <div class="social-preview-panel">
+          <div class="preview-header">
+            <span class="mono-label">[ 48PX CIRCULAR RECOGNITION CHECK ]</span>
+            <span class="artboard-hint">Verified for feed readability</span>
+          </div>
+
+          <div class="preview-grid">
+            <div class="social-post-mock">
+              <canvas id="preview-48" class="circle-avatar" width="48" height="48" aria-label="48 pixel circular crop preview"></canvas>
+              <div class="social-meta">
+                <div class="social-author">
+                  <span>Starknet Community</span>
+                  <span class="social-handle">@starknet · now</span>
+                </div>
+                <p class="social-copy">Post-Quantum, AI-Ready.</p>
+              </div>
+            </div>
+
+            <div class="scale-checks">
+              <div class="scale-item">
+                <canvas id="preview-32" class="circle-avatar" width="32" height="32" aria-label="32 pixel preview"></canvas>
+                <span>32PX</span>
+              </div>
+              <div class="scale-item">
+                <canvas id="preview-72" class="circle-avatar" width="72" height="72" aria-label="72 pixel preview"></canvas>
+                <span>72PX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample Medium Switcher -->
+        <div class="samples-panel">
+          <div class="preview-header">
+            <span class="mono-label">[ TEST MEDIUM PRESERVATION ]</span>
+            <span class="artboard-hint">Load a built-in medium sample</span>
+          </div>
+          <div class="samples-row">
+            <button type="button" id="sample-cartoon" class="sample-card is-active" data-sample="cartoon">
+              <img src="./assets/samples/cartoon.jpg" alt="Cartoon character sample" class="sample-thumb">
+              <span class="sample-name">Cartoon</span>
+            </button>
+            <button type="button" id="sample-portrait" class="sample-card" data-sample="portrait">
+              <img src="./assets/samples/portrait.jpg" alt="Portrait photograph sample" class="sample-thumb">
+              <span class="sample-name">Photograph</span>
+            </button>
+            <button type="button" id="sample-pixel" class="sample-card" data-sample="pixel">
+              <img src="./assets/samples/pixel.png" alt="Pixel art sample" class="sample-thumb">
+              <span class="sample-name">Pixel Art</span>
+            </button>
+            <button type="button" id="sample-symbol" class="sample-card" data-sample="symbol">
+              <img src="./assets/samples/symbol.svg" alt="Abstract geometric symbol sample" class="sample-thumb is-symbol">
+              <span class="sample-name">Symbol</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Controls Deck -->
+      <aside class="controls-column" aria-label="PFP Style Controls">
+        <label id="upload-dropzone" class="upload-dropzone" for="file-input" tabindex="0">
+          <input type="file" id="file-input" class="sr-only-input" accept="image/*">
+          <span class="upload-title">Upload Avatar Image</span>
+          <span class="upload-sub">Click, drop file, or press Ctrl+V to paste</span>
+        </label>
+
+        <!-- Section 01: Silhouette & Medium -->
+        <section class="control-section" aria-label="Silhouette and medium settings">
+          <div class="section-head">
+            <span class="section-eyebrow">[ 01 / SILHOUETTE &amp; MEDIUM ]</span>
+            <span id="detected-medium-badge" class="detected-pill">AUTO · CARTOON</span>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <span class="control-label">Background Isolation</span>
+            </div>
+            <div id="cutout-mode" class="segment-group cols-3" role="group" aria-label="Background isolation mode">
+              <button type="button" class="segment-btn is-active" data-cutout="smart">Smart Cutout</button>
+              <button type="button" class="segment-btn" data-cutout="neural">Neural Cutout</button>
+              <button type="button" class="segment-btn" data-cutout="vignette">Shadow Merge</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <span class="control-label">Medium Preservation</span>
+            </div>
+            <div id="medium-mode" class="segment-group cols-5" role="group" aria-label="Medium preservation mode">
+              <button type="button" class="segment-btn is-active" data-medium="auto">Auto</button>
+              <button type="button" class="segment-btn" data-medium="photo">Photo</button>
+              <button type="button" class="segment-btn" data-medium="cartoon">Cartoon</button>
+              <button type="button" class="segment-btn" data-medium="pixel">Pixel</button>
+              <button type="button" class="segment-btn" data-medium="symbol">Symbol</button>
+            </div>
+          </div>
+
+          <label class="checkbox-row" for="toggle-bottom-melt">
+            <span>Melt Portrait Bottom into Charcoal</span>
+            <input type="checkbox" id="toggle-bottom-melt" checked>
+          </label>
+        </section>
+
+        <!-- Section 02: Post-Quantum Optics -->
+        <section class="control-section" aria-label="Post-Quantum lighting and stipple controls">
+          <div class="section-head">
+            <span class="section-eyebrow">[ 02 / POST-QUANTUM OPTICS ]</span>
+          </div>
+
+          <div class="control-group">
+            <div class="palette-strip" aria-hidden="true">
+              <span style="background:#272727"></span>
+              <span style="background:#4b1e78"></span>
+              <span style="background:#ce2b76"></span>
+              <span style="background:#ec4b4e"></span>
+              <span style="background:#f97f29"></span>
+              <span style="background:#fff4cc"></span>
+            </div>
+            <div class="palette-legend">
+              <span>#272727 Shadow</span>
+              <span>Violet → Coral</span>
+              <span>#FFF4CC Peak</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-light-angle">Defining Contour Angle</label>
+              <span id="val-light-angle" class="control-value">-38°</span>
+            </div>
+            <input type="range" id="slider-light-angle" min="-180" max="180" step="1" value="-38">
+            <div class="chip-row" aria-label="Quick contour angle presets">
+              <button type="button" class="chip-btn is-active" data-angle="-38">Upper-Right</button>
+              <button type="button" class="chip-btn" data-angle="-142">Upper-Left</button>
+              <button type="button" class="chip-btn" data-angle="0">Rim Right</button>
+              <button type="button" class="chip-btn" data-angle="180">Rim Left</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-rim-strength">Contour Catchlight</label>
+              <span id="val-rim-strength" class="control-value">64%</span>
+            </div>
+            <input type="range" id="slider-rim-strength" min="0" max="100" step="1" value="64">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-stipple">Coarse Stippling</label>
+              <span id="val-stipple" class="control-value">65%</span>
+            </div>
+            <input type="range" id="slider-stipple" min="0" max="100" step="1" value="65">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-exposure">Exposure Balance</label>
+              <span id="val-exposure" class="control-value">+4</span>
+            </div>
+            <input type="range" id="slider-exposure" min="-50" max="50" step="1" value="4">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-scale">Quiet Charcoal Framing</label>
+              <span id="val-scale" class="control-value">74%</span>
+            </div>
+            <input type="range" id="slider-scale" min="48" max="94" step="1" value="74">
+          </div>
+        </section>
+
+        <!-- Section 03: White Starknet Emblem -->
+        <section class="control-section" aria-label="Starknet emblem placement">
+          <div class="section-head">
+            <span class="section-eyebrow">[ 03 / WHITE STARKNET EMBLEM ]</span>
+          </div>
+
+          <label class="checkbox-row" for="toggle-emblem">
+            <span>Include White Starknet Mark</span>
+            <input type="checkbox" id="toggle-emblem" checked>
+          </label>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-emblem-size">Emblem Scale</label>
+              <span id="val-emblem-size" class="control-value">9.5%</span>
+            </div>
+            <input type="range" id="slider-emblem-size" min="6" max="14" step="0.5" value="9.5">
+          </div>
+
+          <button type="button" id="btn-auto-emblem" class="btn-secondary">
+            Auto-Place in Clear Area
+          </button>
+
+          <p class="helper-note">
+            Drag the white Starknet mark or subject directly on the canvas. Kept inside the circular crop and smaller than the subject.
+          </p>
+        </section>
+
+        <!-- Export Stack -->
+        <div class="export-stack">
+          <button type="button" id="btn-download" class="btn-primary">
+            DOWNLOAD SQUARE PFP (1024×1024)
+          </button>
+          <div class="export-secondary">
+            <button type="button" id="btn-copy-image" class="btn-secondary">
+              COPY PNG
+            </button>
+            <button type="button" id="btn-reset-all" class="btn-secondary">
+              RESET
+            </button>
+          </div>
+          <p id="status-line" class="status-line" role="status" aria-live="polite"></p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Collapsible Campaign Spec -->
+    <details id="campaign-spec" class="campaign-spec">
+      <summary>
+        <span>[ CAMPAIGN VISUAL SPECIFICATION · POST-QUANTUM, AI-READY ]</span>
+        <span class="artboard-hint">Expand prompt details</span>
+      </summary>
+      <div class="spec-body">
+        <pre id="campaign-prompt-text" class="spec-quote">Turn the first uploaded image into a Starknet community PFP in the visual style of the December 2026 “Post-Quantum, AI-Ready” campaign. Image 1 supplies the subject. If attached, image 2 supplies the color and print texture, and image 3 supplies the exact Starknet emblem.
+
+Keep whatever makes this avatar identifiable at a glance: the silhouette, expression, pose, proportions, signature accessories, and original framing. Respect its medium. A photograph should retain the person’s likeness, a cartoon its linework, and pixel art its original pixel grid. For an abstract avatar or logo, preserve its geometry and negative space.
+
+Apply the campaign’s colors through the subject’s existing light and shadow. Let the deepest shadows merge into a matte charcoal #272727 background. Build the midtones from deep violet through magenta. Where light catches the subject, push it into hot coral and orange, with pale buttery ivory only at the brightest points. Choose one defining contour already in the image—a cheekbone, ear, helmet rim, or the edge of a symbol—and let it catch the strongest light. Break the color transitions into coarse, irregular stippling like the illuminated edge of Earth in the reference. Keep the eyes and other identifying details crisp.
+
+Leave generous quiet charcoal around the silhouette. If the emblem reference is attached, place its white mark once in a clear area inside the circular crop. Preserve the wave, four-point star, dot, and their exact spacing. Keep it smaller than the subject. Omit lettering, tickers, decorative borders, and added scenery.
+
+Return one finished square avatar. Compose for a circular crop and make the subject recognizable at 48 pixels.</pre>
+        <div class="spec-actions">
+          <button type="button" id="btn-copy-prompt" class="btn-secondary">
+            Copy Campaign Spec
+          </button>
+          <span class="artboard-hint">Matte #272727 charcoal · Zero lettering · Official wave + 4-point star + dot</span>
+        </div>
+      </div>
+    </details>
+
+    <footer class="site-footer">
+      <span>100% Client-Side · Zero Server Uploads · Open Source</span>
+      <span>Built for the Starknet Community</span>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

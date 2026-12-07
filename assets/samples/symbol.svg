@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="facetA" x1="90" y1="60" x2="420" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2F2F2"/>
+      <stop offset="55%" stop-color="#9A9A9A"/>
+      <stop offset="100%" stop-color="#363636"/>
+    </linearGradient>
+    <linearGradient id="facetB" x1="120" y1="100" x2="360" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D4D4D4"/>
+      <stop offset="100%" stop-color="#4A4A4A"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer precision geometric diamond-octagon emblem with negative space -->
+  <polygon points="256,42 436,146 436,366 256,470 76,366 76,146" fill="url(#facetA)"/>
+  <!-- Inner carved negative-space hexagonal aperture -->
+  <polygon points="256,108 378,178 378,334 256,404 134,334 134,178" fill="#000000" fill-opacity="0"/>
+  <!-- Cutout geometric ring + nested polyhedral core using evenodd negative space -->
+  <path fill-rule="evenodd" clip-rule="evenodd" fill="url(#facetB)" d="M256 76L408 164V348L256 436L104 348V164L256 76ZM256 132L152 192V320L256 380L360 320V192L256 132Z"/>
+  <!-- Tilted orbital ring -->
+  <ellipse cx="256" cy="256" rx="192" ry="68" transform="rotate(-28 256 256)" stroke="#E8E8E8" stroke-width="18"/>
+  <!-- Inner geometric prism core with crisp facets -->
+  <polygon points="256,174 328,256 256,338 184,256" fill="#EBEBEB"/>
+  <polygon points="256,174 328,256 256,256" fill="#FFFFFF"/>
+  <polygon points="256,256 328,256 256,338" fill="#8C8C8C"/>
+  <polygon points="184,256 256,256 256,338" fill="#4E4E4E"/>
+  <circle cx="256" cy="256" r="24" fill="#181818"/>
+</svg>
