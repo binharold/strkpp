@@ -1,6 +1,5 @@
 /* ==========================================================================
-   STRK // PFP — Post-Quantum, AI-Ready Studio Design System
-   Starknet L1 / STRK20 Editorial Aesthetic
+   STRK // RISO — Risograph Print PFP Studio Design System
    ========================================================================== */
 
 :root {
@@ -8,7 +7,7 @@
   --bg-panel: #141414;
   --bg-elevated: #1b1b1b;
   --bg-hover: #222222;
-  --artboard-charcoal: #272727;
+  --artboard-charcoal: #1b1b1b;
 
   --line: #262626;
   --line-strong: #383838;
@@ -54,13 +53,13 @@ body {
   overflow-x: hidden;
 }
 
-/* Tactile Matte Archival Print Grain */
+/* Tactile Matte Archival Print Grain (kept behind artboard so #1B1B1B stays plain) */
 .grain-overlay {
   position: fixed;
   inset: 0;
-  z-index: 999;
+  z-index: 1;
   pointer-events: none;
-  opacity: 0.025;
+  opacity: 0.022;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
 }
@@ -218,6 +217,8 @@ button {
 }
 
 .artboard-panel {
+  position: relative;
+  z-index: 2;
   background-color: var(--bg-panel);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -250,6 +251,7 @@ button {
 
 .artboard-frame {
   position: relative;
+  z-index: 2;
   width: 100%;
   aspect-ratio: 1 / 1;
   background-color: var(--artboard-charcoal);
@@ -280,22 +282,26 @@ button {
   clip-path: circle(50% at 50% 50%);
 }
 
-/* Circular Crop SVG Overlay (Visual preview guide only) */
+/* Circular Crop SVG Overlay (hidden by default so square print has zero overlays) */
 .crop-guide {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: 0.85;
+  opacity: 0;
   transition: opacity var(--transition-fast);
 }
 
 .crop-guide-ring {
   fill: none;
-  stroke: rgba(250, 250, 250, 0.32);
+  stroke: rgba(250, 250, 250, 0.35);
   stroke-width: 1.25;
   stroke-dasharray: 5 5;
+}
+
+.artboard-frame.is-circle-crop .crop-guide {
+  opacity: 0.8;
 }
 
 .artboard-frame.is-circle-crop .crop-guide-ring {
@@ -674,6 +680,10 @@ button {
 .segment-group {
   display: grid;
   gap: 6px;
+}
+
+.segment-group.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .segment-group.cols-3 {

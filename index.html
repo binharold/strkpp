@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STRK // PFP — Starknet Post-Quantum, AI-Ready Avatar Studio</title>
-  <meta name="description" content="Transform any avatar into a Starknet community PFP in the December 2026 Post-Quantum, AI-Ready visual style. Free, local browser rendering with matte charcoal, violet-to-coral stippling, and the white Starknet mark.">
-  <meta property="og:title" content="STRK // PFP — Starknet Post-Quantum, AI-Ready Avatar Studio">
-  <meta property="og:description" content="Free client-side Starknet community PFP generator: matte charcoal #272727, deep violet through hot coral stippling, crisp eyes, and circular-crop Starknet emblem.">
+  <title>STRK // RISO — Risograph Print Avatar &amp; PFP Studio</title>
+  <meta name="description" content="Re-render any portrait, cartoon, pixel character, or object as an archival risograph print with coarse halftone dots, print grain, subtle ink misregistration, and solid #1B1B1B near-black background.">
+  <meta property="og:title" content="STRK // RISO — Risograph Print Avatar & PFP Studio">
+  <meta property="og:description" content="100% client-side risograph halftone print generator mapped exclusively to #1B1B1B, #412C7C, #FD5A93, #F15143, #F9E753, and #F0F0F0.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,13 +20,12 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <img src="./assets/starknet-mark.svg" alt="Starknet emblem" class="brand-mark">
-        <span class="brand-title">STRK // PFP</span>
-        <span class="brand-tag">POST-QUANTUM · AI-READY · DEC 2026</span>
+        <img src="./assets/favicon.svg" alt="Risograph print mark" class="brand-mark">
+        <span class="brand-title">STRK // RISO</span>
+        <span class="brand-tag">ARCHIVAL RISOGRAPH · PFP STUDIO</span>
       </div>
       <nav class="topbar-links" aria-label="Primary links">
-        <a class="nav-link" href="#campaign-spec">Campaign Spec</a>
-        <a class="nav-link" href="https://www.starknet.io/L1/" target="_blank" rel="noopener noreferrer">Starknet L1</a>
+        <a class="nav-link" href="#campaign-spec">Print Spec</a>
         <a class="nav-link" href="https://github.com/binharold/strkpp" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -35,25 +34,25 @@
   <main class="studio-shell">
     <section class="hero-header">
       <div>
-        <h1 class="hero-title">Starknet Community PFP Studio</h1>
+        <h1 class="hero-title">Risograph Print PFP Studio</h1>
         <p class="hero-subtitle">
-          Turn any photograph, illustration, pixel avatar, or symbol into a December 2026 Post-Quantum, AI-Ready profile picture—rendered 100% locally in your browser with zero API keys.
+          Re-render any portrait, cartoon, pixel character, or object as a tactile high-contrast risograph print with coarse halftone dots, archival grain, and subtle ink misregistration—100% locally in your browser.
         </p>
       </div>
       <div class="privacy-badge">100% Client-Side · No Uploads</div>
     </section>
 
     <div class="workbench">
-      <!-- Left Column: Artboard, 48px Recognition Check & Samples -->
-      <section class="stage-column" aria-label="PFP Preview Stage">
+      <!-- Left Column: Artboard, 48px Feed Check & Samples -->
+      <section class="stage-column" aria-label="Risograph Print Preview Stage">
         <div class="artboard-panel">
           <div class="artboard-meta">
-            <span class="mono-label">[ ARTBOARD · 1024×1024 SQUARE ]</span>
-            <span class="artboard-hint">Drag subject or emblem on canvas</span>
+            <span class="mono-label">[ RISOGRAPH PRINT · 1024×1024 ]</span>
+            <span class="artboard-hint">Drag subject on canvas · Plain #1B1B1B</span>
           </div>
 
           <div id="artboard-frame" class="artboard-frame">
-            <canvas id="pfp-canvas" width="1024" height="1024" aria-label="Starknet PFP preview canvas"></canvas>
+            <canvas id="pfp-canvas" width="1024" height="1024" aria-label="Risograph PFP preview canvas"></canvas>
 
             <svg id="crop-guide" class="crop-guide" viewBox="0 0 100 100" aria-hidden="true">
               <circle class="crop-guide-ring" cx="50" cy="50" r="49.25"></circle>
@@ -62,29 +61,29 @@
             <div id="processing-overlay" class="processing-overlay" hidden>
               <div class="processing-pill">
                 <span class="spinner" aria-hidden="true"></span>
-                <span id="processing-text">Isolating silhouette locally…</span>
+                <span id="processing-text">Removing background locally…</span>
               </div>
             </div>
           </div>
 
           <div class="stage-toolbar">
             <button type="button" id="btn-toggle-crop" class="tool-btn" aria-pressed="false">
-              Circular Crop Preview
+              Circular Avatar Preview
             </button>
             <button type="button" id="btn-compare" class="tool-btn">
               Hold for Original
             </button>
             <button type="button" id="btn-reset-framing" class="tool-btn">
-              Reset Framing
+              Re-Center Subject
             </button>
           </div>
         </div>
 
-        <!-- 48px Recognition & Social Preview Card -->
+        <!-- Feed & Avatar Scale Check -->
         <div class="social-preview-panel">
           <div class="preview-header">
-            <span class="mono-label">[ 48PX CIRCULAR RECOGNITION CHECK ]</span>
-            <span class="artboard-hint">Verified for feed readability</span>
+            <span class="mono-label">[ FEED &amp; AVATAR SCALE CHECK ]</span>
+            <span class="artboard-hint">Head-safe &amp; crisp at small sizes</span>
           </div>
 
           <div class="preview-grid">
@@ -92,10 +91,10 @@
               <canvas id="preview-48" class="circle-avatar" width="48" height="48" aria-label="48 pixel circular crop preview"></canvas>
               <div class="social-meta">
                 <div class="social-author">
-                  <span>Starknet Community</span>
-                  <span class="social-handle">@starknet · now</span>
+                  <span>Risograph PFP</span>
+                  <span class="social-handle">@strkpp · preview</span>
                 </div>
-                <p class="social-copy">Post-Quantum, AI-Ready.</p>
+                <p class="social-copy">Coarse halftone print on #1B1B1B.</p>
               </div>
             </div>
 
@@ -115,8 +114,8 @@
         <!-- Sample Medium Switcher -->
         <div class="samples-panel">
           <div class="preview-header">
-            <span class="mono-label">[ TEST MEDIUM PRESERVATION ]</span>
-            <span class="artboard-hint">Load a built-in medium sample</span>
+            <span class="mono-label">[ TEST SUBJECT MEDIUMS ]</span>
+            <span class="artboard-hint">Load a built-in sample</span>
           </div>
           <div class="samples-row">
             <button type="button" id="sample-cartoon" class="sample-card is-active" data-sample="cartoon">
@@ -132,159 +131,151 @@
               <span class="sample-name">Pixel Art</span>
             </button>
             <button type="button" id="sample-symbol" class="sample-card" data-sample="symbol">
-              <img src="./assets/samples/symbol.svg" alt="Abstract geometric symbol sample" class="sample-thumb is-symbol">
-              <span class="sample-name">Symbol</span>
+              <img src="./assets/samples/symbol.svg" alt="Geometric object sample" class="sample-thumb is-symbol">
+              <span class="sample-name">Object</span>
             </button>
           </div>
         </div>
       </section>
 
       <!-- Right Column: Controls Deck -->
-      <aside class="controls-column" aria-label="PFP Style Controls">
+      <aside class="controls-column" aria-label="Risograph Print Controls">
         <label id="upload-dropzone" class="upload-dropzone" for="file-input" tabindex="0">
           <input type="file" id="file-input" class="sr-only-input" accept="image/*">
-          <span class="upload-title">Upload Avatar Image</span>
+          <span class="upload-title">Upload Subject Image</span>
           <span class="upload-sub">Click, drop file, or press Ctrl+V to paste</span>
         </label>
 
-        <!-- Section 01: Silhouette & Medium -->
-        <section class="control-section" aria-label="Silhouette and medium settings">
+        <!-- Section 01: Subject & Background -->
+        <section class="control-section" aria-label="Subject and background removal settings">
           <div class="section-head">
-            <span class="section-eyebrow">[ 01 / SILHOUETTE &amp; MEDIUM ]</span>
+            <span class="section-eyebrow">[ 01 / SUBJECT &amp; BACKGROUND ]</span>
             <span id="detected-medium-badge" class="detected-pill">AUTO · CARTOON</span>
           </div>
 
           <div class="control-group">
             <div class="control-label-row">
-              <span class="control-label">Background Isolation</span>
+              <span class="control-label">Background Removal</span>
             </div>
-            <div id="cutout-mode" class="segment-group cols-3" role="group" aria-label="Background isolation mode">
+            <div id="cutout-mode" class="segment-group cols-2" role="group" aria-label="Background removal mode">
               <button type="button" class="segment-btn is-active" data-cutout="smart">Smart Cutout</button>
               <button type="button" class="segment-btn" data-cutout="neural">Neural Cutout</button>
-              <button type="button" class="segment-btn" data-cutout="vignette">Shadow Merge</button>
             </div>
           </div>
 
           <div class="control-group">
             <div class="control-label-row">
-              <span class="control-label">Medium Preservation</span>
+              <span class="control-label">Subject Medium</span>
             </div>
-            <div id="medium-mode" class="segment-group cols-5" role="group" aria-label="Medium preservation mode">
+            <div id="medium-mode" class="segment-group cols-5" role="group" aria-label="Subject medium mode">
               <button type="button" class="segment-btn is-active" data-medium="auto">Auto</button>
               <button type="button" class="segment-btn" data-medium="photo">Photo</button>
               <button type="button" class="segment-btn" data-medium="cartoon">Cartoon</button>
               <button type="button" class="segment-btn" data-medium="pixel">Pixel</button>
-              <button type="button" class="segment-btn" data-medium="symbol">Symbol</button>
+              <button type="button" class="segment-btn" data-medium="symbol">Object</button>
             </div>
           </div>
 
           <label class="checkbox-row" for="toggle-bottom-melt">
-            <span>Melt Portrait Bottom into Charcoal</span>
+            <span>Dissolve Bottom Shadow into #1B1B1B</span>
             <input type="checkbox" id="toggle-bottom-melt" checked>
           </label>
         </section>
 
-        <!-- Section 02: Post-Quantum Optics -->
-        <section class="control-section" aria-label="Post-Quantum lighting and stipple controls">
+        <!-- Section 02: Risograph Ink & Halftone -->
+        <section class="control-section" aria-label="Risograph ink drums and halftone controls">
           <div class="section-head">
-            <span class="section-eyebrow">[ 02 / POST-QUANTUM OPTICS ]</span>
+            <span class="section-eyebrow">[ 02 / RISOGRAPH INK &amp; HALFTONE ]</span>
           </div>
 
           <div class="control-group">
             <div class="palette-strip" aria-hidden="true">
-              <span style="background:#272727"></span>
-              <span style="background:#4b1e78"></span>
-              <span style="background:#ce2b76"></span>
-              <span style="background:#ec4b4e"></span>
-              <span style="background:#f97f29"></span>
-              <span style="background:#fff4cc"></span>
+              <span style="background:#1b1b1b"></span>
+              <span style="background:#412c7c"></span>
+              <span style="background:#fd5a93"></span>
+              <span style="background:#f15143"></span>
+              <span style="background:#f9e753"></span>
+              <span style="background:#f0f0f0"></span>
             </div>
             <div class="palette-legend">
-              <span>#272727 Shadow</span>
-              <span>Violet → Coral</span>
-              <span>#FFF4CC Peak</span>
+              <span>#1B1B1B Plain</span>
+              <span>Indigo · Pink · Coral · Yellow</span>
+              <span>#F0F0F0 Peak</span>
             </div>
           </div>
 
           <div class="control-group">
             <div class="control-label-row">
-              <label class="control-label" for="slider-light-angle">Defining Contour Angle</label>
-              <span id="val-light-angle" class="control-value">-38°</span>
+              <label class="control-label" for="slider-dot-size">Halftone Dot Size</label>
+              <span id="val-dot-size" class="control-value">8.5px</span>
             </div>
-            <input type="range" id="slider-light-angle" min="-180" max="180" step="1" value="-38">
-            <div class="chip-row" aria-label="Quick contour angle presets">
-              <button type="button" class="chip-btn is-active" data-angle="-38">Upper-Right</button>
-              <button type="button" class="chip-btn" data-angle="-142">Upper-Left</button>
-              <button type="button" class="chip-btn" data-angle="0">Rim Right</button>
-              <button type="button" class="chip-btn" data-angle="180">Rim Left</button>
-            </div>
+            <input type="range" id="slider-dot-size" min="4" max="15" step="0.5" value="8.5">
           </div>
 
           <div class="control-group">
             <div class="control-label-row">
-              <label class="control-label" for="slider-rim-strength">Contour Catchlight</label>
-              <span id="val-rim-strength" class="control-value">64%</span>
+              <label class="control-label" for="slider-misreg">Ink Misregistration</label>
+              <span id="val-misreg" class="control-value">42%</span>
             </div>
-            <input type="range" id="slider-rim-strength" min="0" max="100" step="1" value="64">
+            <input type="range" id="slider-misreg" min="0" max="100" step="1" value="42">
           </div>
 
           <div class="control-group">
             <div class="control-label-row">
-              <label class="control-label" for="slider-stipple">Coarse Stippling</label>
-              <span id="val-stipple" class="control-value">65%</span>
+              <label class="control-label" for="slider-grain">Archival Print Grain</label>
+              <span id="val-grain" class="control-value">48%</span>
             </div>
-            <input type="range" id="slider-stipple" min="0" max="100" step="1" value="65">
+            <input type="range" id="slider-grain" min="0" max="100" step="1" value="48">
           </div>
 
           <div class="control-group">
             <div class="control-label-row">
-              <label class="control-label" for="slider-exposure">Exposure Balance</label>
-              <span id="val-exposure" class="control-value">+4</span>
+              <label class="control-label" for="slider-contrast">High Contrast</label>
+              <span id="val-contrast" class="control-value">68%</span>
             </div>
-            <input type="range" id="slider-exposure" min="-50" max="50" step="1" value="4">
+            <input type="range" id="slider-contrast" min="0" max="100" step="1" value="68">
           </div>
 
           <div class="control-group">
             <div class="control-label-row">
-              <label class="control-label" for="slider-scale">Quiet Charcoal Framing</label>
-              <span id="val-scale" class="control-value">74%</span>
+              <label class="control-label" for="slider-exposure">Brightness Balance</label>
+              <span id="val-exposure" class="control-value">0</span>
             </div>
-            <input type="range" id="slider-scale" min="48" max="94" step="1" value="74">
+            <input type="range" id="slider-exposure" min="-50" max="50" step="1" value="0">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-detail">Feature &amp; Line Crispness</label>
+              <span id="val-detail" class="control-value">65%</span>
+            </div>
+            <input type="range" id="slider-detail" min="0" max="100" step="1" value="65">
           </div>
         </section>
 
-        <!-- Section 03: White Starknet Emblem -->
-        <section class="control-section" aria-label="Starknet emblem placement">
+        <!-- Section 03: Frame Composition -->
+        <section class="control-section" aria-label="Frame composition">
           <div class="section-head">
-            <span class="section-eyebrow">[ 03 / WHITE STARKNET EMBLEM ]</span>
+            <span class="section-eyebrow">[ 03 / FRAME COMPOSITION ]</span>
           </div>
-
-          <label class="checkbox-row" for="toggle-emblem">
-            <span>Include White Starknet Mark</span>
-            <input type="checkbox" id="toggle-emblem" checked>
-          </label>
 
           <div class="control-group">
             <div class="control-label-row">
-              <label class="control-label" for="slider-emblem-size">Emblem Scale</label>
-              <span id="val-emblem-size" class="control-value">9.5%</span>
+              <label class="control-label" for="slider-scale">Subject Frame Fill</label>
+              <span id="val-scale" class="control-value">86%</span>
             </div>
-            <input type="range" id="slider-emblem-size" min="6" max="14" step="0.5" value="9.5">
+            <input type="range" id="slider-scale" min="55" max="96" step="1" value="86">
           </div>
 
-          <button type="button" id="btn-auto-emblem" class="btn-secondary">
-            Auto-Place in Clear Area
-          </button>
-
           <p class="helper-note">
-            Drag the white Starknet mark or subject directly on the canvas. Kept inside the circular crop and smaller than the subject.
+            Drag on canvas to adjust placement. Output contains zero text, logos, borders, or drop shadows.
           </p>
         </section>
 
         <!-- Export Stack -->
         <div class="export-stack">
           <button type="button" id="btn-download" class="btn-primary">
-            DOWNLOAD SQUARE PFP (1024×1024)
+            DOWNLOAD RISOGRAPH PRINT (1024×1024)
           </button>
           <div class="export-secondary">
             <button type="button" id="btn-copy-image" class="btn-secondary">
@@ -299,34 +290,34 @@
       </aside>
     </div>
 
-    <!-- Collapsible Campaign Spec -->
+    <!-- Collapsible Risograph Prompt Specification -->
     <details id="campaign-spec" class="campaign-spec">
       <summary>
-        <span>[ CAMPAIGN VISUAL SPECIFICATION · POST-QUANTUM, AI-READY ]</span>
-        <span class="artboard-hint">Expand prompt details</span>
+        <span>[ RISOGRAPH PRINT SPECIFICATION ]</span>
+        <span class="artboard-hint">Expand prompt rules</span>
       </summary>
       <div class="spec-body">
-        <pre id="campaign-prompt-text" class="spec-quote">Turn the first uploaded image into a Starknet community PFP in the visual style of the December 2026 “Post-Quantum, AI-Ready” campaign. Image 1 supplies the subject. If attached, image 2 supplies the color and print texture, and image 3 supplies the exact Starknet emblem.
+        <pre id="campaign-prompt-text" class="spec-quote">SUBJECT: Re-render the subject as a risograph print. Whether it is a person, cartoon, character, animal or object, keep its exact shape, pose, face, features, proportions and line work, so it stays clearly recognisable. Only change how it is printed: replace all original colours with the gradient below, mapped by brightness, and build the image from visible coarse halftone dots with print grain and slight ink misregistration.
 
-Keep whatever makes this avatar identifiable at a glance: the silhouette, expression, pose, proportions, signature accessories, and original framing. Respect its medium. A photograph should retain the person’s likeness, a cartoon its linework, and pixel art its original pixel grid. For an abstract avatar or logo, preserve its geometry and negative space.
+COLOURS: Map the subject's tones to this gradient only. Darkest shadows fade into the black background, then deep indigo purple (#412C7C) for shadows, hot pink (#FD5A93) and coral red (#F15143) for midtones, warm yellow (#F9E753) for light areas, and off-white (#F0F0F0) for the brightest highlights only. No other colours. No blues, greens or neon tones. No natural skin tones or original colours left.
 
-Apply the campaign’s colors through the subject’s existing light and shadow. Let the deepest shadows merge into a matte charcoal #272727 background. Build the midtones from deep violet through magenta. Where light catches the subject, push it into hot coral and orange, with pale buttery ivory only at the brightest points. Choose one defining contour already in the image—a cheekbone, ear, helmet rim, or the edge of a symbol—and let it catch the strongest light. Break the color transitions into coarse, irregular stippling like the illuminated edge of Earth in the reference. Keep the eyes and other identifying details crisp.
+BACKGROUND: Remove the original background completely and replace it with solid near-black (#1B1B1B). Completely plain: no texture, no gradient, no dots, no glow. The subject's shadow areas should dissolve softly into the black.
 
-Leave generous quiet charcoal around the silhouette. If the emblem reference is attached, place its white mark once in a clear area inside the circular crop. Preserve the wave, four-point star, dot, and their exact spacing. Keep it smaller than the subject. Omit lettering, tickers, decorative borders, and added scenery.
+STYLE: Tactile, imperfect, archival print feel, like a photograph reproduced on a risograph machine. Halftone dots clearly visible across the whole subject. High contrast. Subject centred and filling most of the frame.
 
-Return one finished square avatar. Compose for a circular crop and make the subject recognizable at 48 pixels.</pre>
+DO NOT add text, logos, borders, frames, outlines, or drop shadows. Do not crop off the subject's head or key features.</pre>
         <div class="spec-actions">
           <button type="button" id="btn-copy-prompt" class="btn-secondary">
-            Copy Campaign Spec
+            Copy Risograph Prompt
           </button>
-          <span class="artboard-hint">Matte #272727 charcoal · Zero lettering · Official wave + 4-point star + dot</span>
+          <span class="artboard-hint">Solid #1B1B1B plain background · 5-drum halftone · Zero logos or borders</span>
         </div>
       </div>
     </details>
 
     <footer class="site-footer">
       <span>100% Client-Side · Zero Server Uploads · Open Source</span>
-      <span>Built for the Starknet Community</span>
+      <span>Archival Risograph PFP Studio</span>
     </footer>
   </main>
 
